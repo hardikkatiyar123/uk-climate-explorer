@@ -1,0 +1,10 @@
+Areal values from HadUK-Grid 1km gridded climate data from land surface network
+Source: Met Office National Climate Information Centre
+Monthly, seasonal and annual mean of daily maximum air temperature for UK
+Areal series, starting in 1884
+Last updated 01-Dec-2026 12:20
+year    jan    feb    mar    apr    may    jun    jul    aug    sep    oct    nov    dec     win     spr     sum     aut     ann
+1884    7.3    6.8    8.5   10.1   14.5   17.1   18.8   20.2   17.0   11.8    7.5    5.8     ---   11.02   18.73   12.10   12.14
+1885    4.3    7.3    7.2   10.8   11.8   17.0   19.4   16.8   15.0    9.3    7.5    5.9    5.75    9.91   17.76   10.58   11.04
+2025    5.9    7.4   11.4   14.9   17.4   19.8   21.3   20.9   16.9   13.3   10.1    8.4    7.31   14.59   20.66   13.43   14.01
+2026    6.0    7.9   10.9   13.9   16.8   19.9   22.6   21.4   18.4   14.2    8.5           7.43   13.87   21.31   13.72        
