@@ -1,0 +1,4 @@
+# Keep Linux line endings in shell scripts, even when committed from Windows,
+# otherwise the Docker container cannot run them.
+*.sh text eol=lf
+Dockerfile text eol=lf
