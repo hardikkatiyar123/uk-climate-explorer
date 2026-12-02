@@ -2,7 +2,7 @@
 
 A Django application that downloads the Met Office **UK and regional climate series**, parses them into a database, serves them through a REST API, and shows them on an interactive web page with an LLM-powered chat.
 
-**Live demo:** _add your Render URL here_ · **API docs:** `/api/docs/`
+**Live demo:** https://uk-climate-app.onrender.com · **API docs:** `/api/docs/`
 
 Architecture overview: [docs/architecture.md](docs/architecture.md)
 
