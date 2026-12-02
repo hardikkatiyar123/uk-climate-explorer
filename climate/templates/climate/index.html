@@ -1,0 +1,121 @@
+{% load static %}<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UK Climate Explorer</title>
+  <meta name="description" content="Explore Met Office climate records for the UK and its regions, and ask questions about them.">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+  <link rel="stylesheet" href="{% static 'climate/app.css' %}">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead-row">
+      <div>
+        <h1>UK Climate Explorer</h1>
+        <p class="lede">Monthly, seasonal and annual climate records for the UK and its regions, from the Met Office.</p>
+      </div>
+      <nav class="toplinks" aria-label="Developer links">
+        <a href="/api/docs/">API docs</a>
+        <a href="/admin/">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <form class="controls" id="controls" aria-label="Choose what to show">
+      <label>Region
+        <select id="region" name="region"></select>
+      </label>
+      <label>Measure
+        <select id="parameter" name="parameter"></select>
+      </label>
+      <label>Period
+        <select id="period" name="period">
+          {% for code, label in period_labels.items %}
+            <option value="{{ code }}"{% if code == "ann" %} selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Compare with
+        <select id="compare" name="compare">
+          <option value="">No comparison</option>
+        </select>
+      </label>
+    </form>
+
+    <div id="status" class="status" role="status" hidden></div>
+
+    <section class="stripes-block" aria-labelledby="series-title">
+      <h2 id="series-title">Loading…</h2>
+      <svg id="stripes" class="stripes" role="img" aria-label="One coloured stripe per year" preserveAspectRatio="none"></svg>
+      <div class="stripes-axis">
+        <span id="stripes-start"></span>
+        <span id="stripes-legend" class="legend"></span>
+        <span id="stripes-end"></span>
+      </div>
+      <p id="stripe-note" class="note">Each stripe is one year. Hover or tap a stripe to see its value.</p>
+    </section>
+
+    <section class="stats" aria-label="Summary">
+      <dl id="stats"></dl>
+    </section>
+
+    <section class="panel chart-panel" aria-labelledby="chart-title">
+      <div class="panel-head">
+        <div>
+          <h3 id="chart-title">Year by year</h3>
+          <p class="note">Thin line: each year. Thick line: 10-year rolling average.</p>
+        </div>
+        <button type="button" id="download" class="button-quiet">Download CSV</button>
+      </div>
+      <div class="chart-box"><canvas id="chart" aria-label="Line chart of yearly values"></canvas></div>
+    </section>
+
+    <div class="split">
+      <section class="panel" aria-labelledby="year-title">
+        <div class="panel-head">
+          <h3 id="year-title">One year in detail</h3>
+          <label class="inline">Year <select id="year"></select></label>
+        </div>
+        <table class="year-table" id="year-table">
+          <thead><tr><th scope="col">Period</th><th scope="col" class="num">Value</th><th scope="col"><span class="visually-hidden">Bar</span></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section class="panel chat" aria-labelledby="chat-title">
+        <h3 id="chat-title">Ask about the data</h3>
+        <p class="note" id="chat-mode"></p>
+        <div id="chat-log" class="chat-log" aria-live="polite"></div>
+        <div class="suggestions" id="suggestions">
+          <button type="button">What was the warmest year in Scotland?</button>
+          <button type="button">How much rain fell in Wales in 2020?</button>
+          <button type="button">How has UK summer temperature changed since 1960?</button>
+          <button type="button">Compare sunshine in East Anglia and Northern Ireland</button>
+        </div>
+        <form id="chat-form" class="chat-form">
+          <label for="chat-input" class="visually-hidden">Your question</label>
+          <input id="chat-input" name="question" type="text" maxlength="500" autocomplete="off"
+                 placeholder="e.g. What was the driest spring in the Midlands?" required>
+          <button type="submit">Ask</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="wrap footer">
+    <p>Contains Met Office data © Crown copyright, used under the
+      <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence</a>.
+      Source: <a href="https://www.metoffice.gov.uk/research/climate/maps-and-data/uk-and-regional-series">Met Office UK and regional series</a>.
+      <span id="freshness"></span>
+    </p>
+  </footer>
+
+  <script src="{% static 'climate/chart.umd.js' %}"></script>
+  <script src="{% static 'climate/app.js' %}"></script>
+</body>
+</html>
